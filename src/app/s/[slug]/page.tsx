@@ -76,9 +76,15 @@ export default async function SitePage({ params }: Props) {
                 </a>
               )}
               {site.mode === "android" && canDownload && (
-                <a href="#dene" className={main} style={{ background: on, color: site.accent }}>
-                  Uygulamayı dene
-                </a>
+                site.virtualPhone ? (
+                  <Link href={`/s/${site.slug}/telefon`} className={main} style={{ background: on, color: site.accent }}>
+                    Uygulamayı aç
+                  </Link>
+                ) : (
+                  <a href="#dene" className={main} style={{ background: on, color: site.accent }}>
+                    Uygulamayı indir
+                  </a>
+                )
               )}
               {canDownload && (
                 <a

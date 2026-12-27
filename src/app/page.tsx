@@ -25,12 +25,11 @@ export default async function HomePage() {
 
       <footer className="bg-mist">
         <p className="mx-auto max-w-6xl px-5 py-8 text-sm leading-relaxed text-ink-soft sm:px-8">
-          Web tabanlı uygulamalar doğrudan tarayıcında açılır. Diğer Android uygulamaları için sanal telefonu, bağımsız bir
-          proje olan{" "}
+          Web tabanlı ve Android uygulamaları doğrudan bu sitede açılır. Gömülü sanal Android altyapısı, açık kaynak{" "}
           <a className="underline underline-offset-4" href="https://github.com/Aditya1404Sal/wasmdroid">
             wasmdroid
           </a>{" "}
-          sağlar.
+          projesiyle çalışır.
         </p>
       </footer>
     </main>

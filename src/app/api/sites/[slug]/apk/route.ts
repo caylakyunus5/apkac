@@ -19,6 +19,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       "Content-Length": String((await stat(path)).size),
       "Content-Disposition": `attachment; filename="${site.slug}.apk"`,
       "Cache-Control": "no-store",
+      "Cross-Origin-Resource-Policy": "same-origin",
     },
   });
 }

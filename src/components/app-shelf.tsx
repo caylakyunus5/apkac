@@ -8,7 +8,10 @@ import { SiteIcon } from "./site-icon";
 
 const action = (site: ClientSite) => {
   if (site.mode === "web") return { href: `/s/${site.slug}/app`, label: "Aç" };
-  return { href: `/s/${site.slug}`, label: site.mode === "remote" ? "Git" : "Dene" };
+  if (site.mode === "android" && site.virtualPhone && site.allowDownload) {
+    return { href: `/s/${site.slug}/telefon`, label: "Aç" };
+  }
+  return { href: `/s/${site.slug}`, label: site.mode === "remote" ? "Git" : "Detay" };
 };
 
 const kind = (site: ClientSite) =>

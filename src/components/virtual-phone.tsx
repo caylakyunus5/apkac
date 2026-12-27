@@ -1,10 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
 type Props = { slug: string; title: string; size: string; supported: boolean; runsHere: boolean };
-
-const PHONE_URL = "https://wasmdroid.dev/?android=17";
 
 type Device = "computer" | "android" | "iphone";
 
@@ -19,6 +18,7 @@ const subscribe = () => () => undefined;
 export function VirtualPhone({ slug, title, size, supported, runsHere }: Props) {
   const device = useSyncExternalStore<Device>(subscribe, readDevice, () => "computer");
   const download = `/api/sites/${slug}/apk`;
+  const phoneRoute = `/s/${slug}/telefon`;
   const button =
     "mt-3 inline-flex min-h-12 items-center justify-center rounded-lg bg-ink px-5 font-semibold text-white hover:bg-ink-lift";
 
@@ -28,13 +28,23 @@ export function VirtualPhone({ slug, title, size, supported, runsHere }: Props) 
   if (device === "android") {
     return (
       <div>
-        <h2 className="text-2xl font-semibold">Telefonuna kur</h2>
+        <h2 className="text-2xl font-semibold">Telefonunda aç</h2>
         <p className="mt-2 leading-relaxed text-ink-soft">
-          Android kullanıyorsun, uygulamayı doğrudan kurabilirsin. Telefonun bilinmeyen kaynaklar için izin isteyebilir.
+          Android kullanıyorsun. Uygulamayı doğrudan cihazına indirip kurabilir veya tarayıcıda sanal Android içinde açabilirsin.
         </p>
-        <a href={download} className={button}>
-          APK&apos;yı indir ({size})
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <a href={download} className={button}>
+            APK&apos;yı indir ({size})
+          </a>
+          {supported && (
+            <Link
+              href={phoneRoute}
+              className="mt-3 inline-flex min-h-12 items-center justify-center rounded-lg border border-ink/30 px-5 font-semibold hover:border-ink"
+            >
+              Sitede aç
+            </Link>
+          )}
+        </div>
       </div>
     );
   }
@@ -59,33 +69,27 @@ export function VirtualPhone({ slug, title, size, supported, runsHere }: Props) 
 
   return (
     <div>
-      <h2 className="text-2xl font-semibold">{runsHere ? "Android sürümünü dene" : "Tarayıcında dene"}</h2>
+      <h2 className="text-2xl font-semibold">{runsHere ? "Android sürümünü sitede aç" : "Doğrudan sitede aç"}</h2>
       <p className="mt-2 leading-relaxed text-ink-soft">
         {runsHere
-          ? "Uygulamanın Android'e özgü özellikleri bu sitede çalışmaz. Asıl halini tarayıcıda açılan bir Android telefonda deneyebilirsin."
-          : `${title}, kurulum yapmadan tarayıcıda açılan bir Android telefonda çalışır.`}
+          ? "Uygulamanın Android'e özgü özellikleri web sürümünde çalışmaz. Asıl halini doğrudan bu sitede açılan sanal Android telefonda çalıştırabilirsin."
+          : `${title}, hiçbir şey kurmadan doğrudan bu sitede açılan sanal Android telefonda çalışır.`}
       </p>
-      <ol className="mt-6 space-y-6">
-        <li className="border-t border-line pt-5">
-          <p className="font-semibold">1. Uygulamayı bilgisayarına indir</p>
-          <a href={download} className={button}>
-            APK&apos;yı indir ({size})
-          </a>
-        </li>
-        <li className="border-t border-line pt-5">
-          <p className="font-semibold">2. Sanal telefonu aç ve Start&apos;a bas</p>
-          <a href={PHONE_URL} target="_blank" rel="noopener noreferrer" className={button}>
-            Sanal telefonu aç
-          </a>
-          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-            İlk açılışta yaklaşık 400 MB iner. Bilgisayarında 3 GB kadar boş bellek olsun. Chrome ya da Edge öneririz.
-          </p>
-        </li>
-        <li className="border-t border-line pt-5">
-          <p className="font-semibold">3. İndirdiğin APK&apos;yı telefonun üzerine sürükle</p>
-          <p className="mt-1 leading-relaxed text-ink-soft">Kurulum bitince uygulama telefonda açılmaya hazırdır.</p>
-        </li>
-      </ol>
+      <div className="flex flex-wrap items-center gap-4">
+        <Link href={phoneRoute} className={button}>
+          Sitede aç
+        </Link>
+        <a
+          href={download}
+          className="mt-3 inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
+        >
+          APK&apos;yı indir ({size})
+        </a>
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+        İlk açılışta Android sistemi (~440 MB) tarayıcına iner ve önbelleğe alınır; sonraki açılışlarda hızlı başlar.
+        Bilgisayarında yaklaşık 3 GB boş bellek olması ve Chrome ya da Edge kullanman önerilir.
+      </p>
     </div>
   );
 }
