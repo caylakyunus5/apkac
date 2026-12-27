@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Apkaç Yönetim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Onest:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <p class="brand">Apkaç <span>Yönetim</span></p>
+      <nav id="session" hidden>
+        <a id="public-link" target="_blank" rel="noopener">Siteyi gör</a>
+        <button type="button" id="logout" class="text">Çıkış</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="login" hidden>
+      <h1>Yönetici girişi</h1>
+      <p class="soft">APK yüklemek ve uygulamaları düzenlemek için şifreni gir.</p>
+      <label>Şifre
+        <input type="password" id="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="solid">Giriş yap</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="parcel" id="drop">
+        <span class="flap left" aria-hidden="true"></span>
+        <span class="flap right" aria-hidden="true"></span>
+        <div class="box">
+          <h1>APK'ları buraya sürükle</h1>
+          <p>Yüklediğin her uygulama sitede herkese görünür. Aynı uygulamanın yeni sürümünü yüklersen sayfası güncellenir.</p>
+          <input type="file" id="file" accept=".apk,application/vnd.android.package-archive" multiple hidden>
+          <button type="button" id="pick" class="accent">Dosya seç</button>
+          <small>Dosya başına en çok 300 MB. Yalnızca dağıtma iznin olan uygulamaları yükle.</small>
+          <ul id="queue" aria-live="polite"></ul>
+        </div>
+      </div>
+
+      <h2>Yayındaki uygulamalar</h2>
+      <p id="status" class="soft" role="status"></p>
+      <ul id="apps"></ul>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

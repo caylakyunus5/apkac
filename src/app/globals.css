@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gabarito Variable", "Onest Variable", ui-sans-serif, sans-serif;
+  --color-parcel: #ffcc00;
+  --color-parcel-deep: #f2b800;
+  --color-ink: #0b2154;
+  --color-ink-soft: #47577f;
+  --color-ink-lift: #1b3a80;
+  --color-line: #d5dcea;
+  --color-mist: #eff3fa;
+  --color-alarm: #b3261e;
+}
+
+@layer base {
+  html {
+    background: #fff;
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  [role="button"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: #fff;
+  }
+}
